@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K-Means Clustering Visualizer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>K-Means Clustering Visualizer</h1>
+            <p>Klik pada canvas untuk menambahkan data points, lalu jalankan algoritma K-Means</p>
+        </header>
+
+        <div class="controls">
+            <div class="control-group">
+                <label for="clusters">Jumlah Cluster (K):</label>
+                <input type="number" id="clusters" min="1" max="10" value="3">
+            </div>
+            
+            <div class="control-group">
+                <button id="startBtn" class="btn btn-primary">Mulai K-Means</button>
+                <button id="stepBtn" class="btn btn-secondary">Step by Step</button>
+                <button id="resetBtn" class="btn btn-danger">Reset</button>
+                <button id="randomBtn" class="btn btn-info">Generate Random Data</button>
+            </div>
+
+            <div class="info">
+                <p>Iterasi: <span id="iteration">0</span></p>
+                <p>Status: <span id="status">Siap</span></p>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <canvas id="canvas" width="800" height="600"></canvas>
+            
+            <div class="calculation-panel">
+                <h2>Perhitungan Step-by-Step</h2>
+                <div id="calculations" class="calculations-content">
+                    <p class="placeholder">Klik "Step by Step" atau "Mulai K-Means" untuk melihat perhitungan detail</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="explanation">
+            <h2>Tentang K-Means Clustering</h2>
+            <p>K-Means adalah algoritma machine learning untuk mengelompokkan data ke dalam K cluster berdasarkan kesamaan.</p>
+            <h3>Cara Kerja:</h3>
+            <ol>
+                <li>Pilih K centroid secara acak</li>
+                <li>Assign setiap data point ke centroid terdekat</li>
+                <li>Hitung ulang posisi centroid berdasarkan rata-rata data points di cluster</li>
+                <li>Ulangi langkah 2-3 hingga konvergen</li>
+            </ol>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
